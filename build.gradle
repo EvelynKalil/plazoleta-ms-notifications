@@ -1,0 +1,51 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.4'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.notifications'        // sugerencia: separar este MS del dominio de Plazoleta
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain { languageVersion = JavaLanguageVersion.of(17) }
+}
+
+configurations {
+	compileOnly { extendsFrom annotationProcessor }
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+	// Web MVC para el controller REST
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+
+	// WebClient sin levantar servidor reactivo (NO starter, solo el módulo)
+	implementation 'org.springframework:spring-webflux'
+
+	// Utilidades recomendadas
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+	// (Opcional) OpenAPI UI para probar rápido
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.6.0'
+
+	// Lombok
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+	annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+
+	// Dev
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+	// Test
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'io.projectreactor:reactor-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+	// --- Usar .env ---
+	implementation 'io.github.cdimascio:dotenv-java:3.0.0'
+}
+
+tasks.named('test') { useJUnitPlatform() }
